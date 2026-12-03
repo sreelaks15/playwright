@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test'
 import { PageManager } from '../pages/PageManager'
 import testdata from "../Utils/testdata.json"
-const testString = JSON.stringify(testdata)
-const testobj = JSON.parse(testString)
+//const testString = JSON.stringify(testdata)
+//const testobj = JSON.parse(testString)
+for(const testobj of testdata)
+{
 
-
-test("Valid username & Invalid password", async ({ page }) => {
+test(`Demo Project ${testobj.TC_ID}`, async ({ page }) => {
  
     const POM = new PageManager(page)
     //Login Page
@@ -14,7 +15,7 @@ test("Valid username & Invalid password", async ({ page }) => {
     const cartpage = POM.getCartPage()
     const checkoutPage = POM.getCheckoutPage()
     const logoutpage = POM.getLogoutPage()
-
+    
     await loginPage.navigatePage()
     await loginPage.validateWithWrongPasssword(testobj.uName, testobj.invalidPwd)
     await loginPage.emptyCredentials()
@@ -36,4 +37,4 @@ test("Valid username & Invalid password", async ({ page }) => {
     //logout page
     
     await logoutpage.Loggingout()
-})
+})}

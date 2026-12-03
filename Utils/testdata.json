@@ -1,11 +1,35 @@
-{
-    "uName" :"standard_user",
-    "pwd" : "secret_sauce",
-    "invalidUN" : "test",
-    "invalidPwd" :"test",
-    "myProduct": "Sauce Labs Fleece Jacket",
-    "firstname" : "Sreelakshmi",
-    "lastname" : "S",
-    "zip" : "695011"
-
-}
+[
+    {
+        "TC_ID": "TC_001",
+        "uName": "standard_user",
+        "pwd": "secret_sauce",
+        "invalidUN": "test",
+        "invalidPwd": "test",
+        "myProduct": "Sauce Labs Fleece Jacket",
+        "firstname": "Sreelakshmi",
+        "lastname": "S",
+        "zip": "695011"
+    },
+    {
+        "TC_ID": "TC_002",
+        "uName": "standard_user",
+        "pwd": "secret_sauce",
+        "invalidUN": "test",
+        "invalidPwd": "test",
+        "myProduct": "Sauce Labs Backpack",
+        "firstname": "Sreelakshmi",
+        "lastname": "S",
+        "zip": "695011"
+    },
+    {
+        "TC_ID": "TC_003",
+        "uName": "standard_user",
+        "pwd": "secret_sauce",
+        "invalidUN": "test",
+        "invalidPwd": "test",
+        "myProduct": "Sauce Labs Bike Light",
+        "firstname": "Sreelakshmi",
+        "lastname": "S",
+        "zip": "695011"
+    }
+]

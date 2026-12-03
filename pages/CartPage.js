@@ -12,5 +12,6 @@ export class CartPage {
         console.log(cartProduct)
         await expect(cartProduct).toContain(myProduct)
         console.log("Added item in cart is : " + cartProduct)
+         await this.page.waitForTimeout(3000)
     }
 }
