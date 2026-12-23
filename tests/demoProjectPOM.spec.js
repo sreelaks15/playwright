@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { PageManager } from '../pages/PageManager'
-import testdata from "../Utils/testdata.json"
+import { PageManager } from '../pages/PageManager.js'
+import testdata from "../Utils/testdata.json" with {type:"json"}
 //const testString = JSON.stringify(testdata)
 //const testobj = JSON.parse(testString)
 for(const testobj of testdata)

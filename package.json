@@ -2,12 +2,20 @@
   "name": "playwrightproject",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "type": "module",
+  "scripts": {
+    "test_run": "npx playwright test",
+    "test_headed": "npx playwright test --headed",
+    "config_run": "npx playwright test --config=playwright.config1.js",
+    "chrome_run": "npx playwright test --config=playwright.config1.js --project=chromeproject",
+    "webkit_run": "npx playwright test --config=playwright.config1.js --project=webkitproject"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5"
   },

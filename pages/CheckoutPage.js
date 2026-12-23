@@ -23,7 +23,7 @@ export class CheckoutPage {
         await expect(this.page).toHaveURL("https://www.saucedemo.com/checkout-complete.html")
         const confirmationText = await this.page.locator(".checkout_complete_container").locator(".complete-header").textContent()
         console.log("Final confirmation message is: " + confirmationText)
-        await expect(confirmationText).toContain("Thank you")
+        expect(confirmationText).toContain("Thank you")
         await this.page.waitForTimeout(3000)
     }
 }

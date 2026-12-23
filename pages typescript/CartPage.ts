@@ -13,7 +13,7 @@ export class CartPage {
 
     async ValidateCartItem(myProduct: string) {
         await expect(this.page).toHaveURL("https://www.saucedemo.com/cart.html")
-        const cartProduct = await this.page.locator(".inventory_item_name").allTextContents()
+        const cartProduct = await this.page.locator(".inventory_item_name").textContent()
         console.log(cartProduct)
         await expect(cartProduct).toContain(myProduct)
         console.log("Added item in cart is : " + cartProduct)

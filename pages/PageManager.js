@@ -1,8 +1,8 @@
-import { LoginPage } from './LoginPage'
-import { ProductPage } from './ProductPage'
-import { CheckoutPage } from './CheckoutPage'
-import { CartPage } from './CartPage'
-import { LogoutPage } from './LogoutPage'
+import { LoginPage } from './LoginPage.js'
+import { ProductPage } from './ProductPage.js'
+import { CheckoutPage } from './CheckoutPage.js'
+import { CartPage } from './CartPage.js'
+import { LogoutPage } from './LogoutPage.js'
 
 export class PageManager {
     constructor(page) {
