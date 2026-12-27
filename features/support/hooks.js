@@ -1,5 +1,5 @@
 //to group common things together and run before each scenario
-import { Before, BeforeStep, AfterStep, After , setDefaultTimeout} from "@cucumber/cucumber";
+import { Before, BeforeStep, AfterStep, After , setDefaultTimeout, Status} from "@cucumber/cucumber";
 import { PageManager } from "../../pages/PageManager.js";
 import { chromium } from "@playwright/test";
 setDefaultTimeout(30000);
@@ -15,8 +15,12 @@ Before(async function(){
 BeforeStep(function(){
     console.log("Before step hooks run before every step in a scenario")
 })
-AfterStep(function(){
+AfterStep(async function({result}){
     console.log("After step hooks run after every step in a scenario")
+    if (result.status ===Status.FAILED){
+    await this.page.screenshot({path:"Failed_Screenshot.png",fullpage:true}) //take screenshot after each step if step is failed
+    }
+
 })
 After(async function(){
     console.log("After hooks run after the last step in a scenario")

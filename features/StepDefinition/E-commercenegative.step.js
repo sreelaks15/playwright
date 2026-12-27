@@ -1,0 +1,30 @@
+import { Given, When, Then, setDefaultTimeout  } from "@cucumber/cucumber";
+setDefaultTimeout(30000);
+
+/*Given('login the application with {string} and {string}', async function (username, password) {
+  
+ 
+  const loginPage = this.POM.getLoginPage()
+  await loginPage.navigatePage()
+  await loginPage.validCredentials(username, password)
+});
+When('user select a {string} and add to cart', async function (productName) {
+const productPage = this.POM.getProductPage()
+await productPage.navigateProductPage()
+await productPage.AddtoCart(productName)
+
+});
+Then('verify the {string} added in the cart is correct',{timeout:6000}, async function (productName) {
+const cartpage = this.POM.getCartPage()
+await cartpage.ValidateCartItem(productName)            
+});*/
+When('enter user details {string},{string},{string} and proceed to checkout',async function (firstName, lastName, zipCode) {
+const checkoutPage =this.POM.getCheckoutPage() 
+await checkoutPage.CheckoutPage(firstName,lastName,zipCode)
+});
+Then('verify the error message {string} is displayed', async function () {
+console.log("Thank you for your order!")
+const logoutpage = this.POM.getLogoutPage()
+await logoutpage.Loggingout()
+ 
+});
