@@ -1,5 +1,5 @@
 Feature: ecommerce application testing
-    @positive
+    @positive @web
     Scenario: Buy a product
         Given login the application with "<username>" and "<password>"
         When user select a "<product>" and add to cart
@@ -12,7 +12,7 @@ Feature: ecommerce application testing
             | standard_user | secret_sauce | Sauce Labs Fleece Jacket | Vyom        | Shaurya  | 695011 |
             | standard_user | secret_sauce | Sauce Labs Backpack      | Akhil       | V        | 695011 |
 
-    @negative
+    @negative @web
     Scenario: Checking negative scenario
         Given login the application with "<username>" and "<password>"
         When user select a "<product>" and add to cart

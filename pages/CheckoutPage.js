@@ -12,9 +12,10 @@ export class CheckoutPage {
     }
     async navigateCheckout(){
         await this.checkoutBtn.click()
+        await expect(this.page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html")
     }
     async validatepositiveCheckout(){
-        await expect(this.page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html")
+        await expect(this.page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html")
     }
     async CheckoutPage(firstname, lastname, zip) {
         

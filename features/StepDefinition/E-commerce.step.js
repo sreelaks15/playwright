@@ -27,6 +27,10 @@ await checkoutPage.validatepositiveCheckout()
 });
 Then('verify the order is placed correctly and confirmation message is displayed and user logout from the application', async function () {
 console.log("Thank you for your order!")
+const OverviewPage = this.POM.getOverviewPage()
+await OverviewPage.OverviewPage()
+const CheckoutCompletePage = this.POM.getCheckoutCompletePage()
+await CheckoutCompletePage.CheckoutCompletePage()
 const logoutpage = this.POM.getLogoutPage()
 await logoutpage.Loggingout()
  
