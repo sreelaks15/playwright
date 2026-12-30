@@ -1,5 +1,5 @@
 import { Given, When, Then, setDefaultTimeout  } from "@cucumber/cucumber";
-setDefaultTimeout(30000);
+setDefaultTimeout(60000);
 
 Given('login the application with {string} and {string}', async function (username, password) {
   
@@ -20,7 +20,10 @@ await cartpage.ValidateCartItem(productName)
 });
 When('enter valid user details {string},{string},{string} and proceed to checkout', async function (firstName, lastName, zipCode) {
 const checkoutPage =this.POM.getCheckoutPage() 
+await checkoutPage.navigateCheckout()
 await checkoutPage.CheckoutPage(firstName,lastName,zipCode)
+await checkoutPage.validatepositiveCheckout()
+
 });
 Then('verify the order is placed correctly and confirmation message is displayed and user logout from the application', async function () {
 console.log("Thank you for your order!")

@@ -1,4 +1,5 @@
 import { Given, When, Then, setDefaultTimeout  } from "@cucumber/cucumber";
+import {expect} from '@playwright/test'
 setDefaultTimeout(30000);
 
 /*Given('login the application with {string} and {string}', async function (username, password) {
@@ -19,12 +20,13 @@ const cartpage = this.POM.getCartPage()
 await cartpage.ValidateCartItem(productName)            
 });*/
 When('enter user details {string},{string},{string} and proceed to checkout',async function (firstName, lastName, zipCode) {
-const checkoutPage =this.POM.getCheckoutPage() 
+const checkoutPage =this.POM.getCheckoutPage()
+await checkoutPage.navigateCheckout() 
 await checkoutPage.CheckoutPage(firstName,lastName,zipCode)
 });
-Then('verify the error message {string} is displayed', async function () {
-console.log("Thank you for your order!")
-const logoutpage = this.POM.getLogoutPage()
-await logoutpage.Loggingout()
- 
+Then('verify the error message {string} is displayed and verify the URL {string}', async function (errormessage, url) {
+console.log("Error message is: " , errormessage)
+const errorlocator = this.page.locator('[data-test="error"]')
+await expect (errorlocator).toHaveText(errormessage)
+await expect (this.page).toHaveURL(url)
 });
