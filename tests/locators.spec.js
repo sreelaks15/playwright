@@ -2,7 +2,7 @@ import test from "@playwright/test";
 
 test("Locator test", async({page})=>{
     await page.goto("https://selenium.qabible.in/form-submit.php")
-    await page.locator("#validationCustom01").fill("Sreelakshmi")
+    await page.locator("#validationCustom01").fill("Sreelakshmi")  // # => ID / . => class
     await page.locator(".form-control").nth(1).fill("S")
     await page.locator("[placeholder='Username']").fill("sree")
     await page.locator("//input[@placeholder='City']").fill("TVM")
